@@ -1,0 +1,81 @@
+﻿const $ = selector => document.querySelector(selector)
+const statusLine = $('[role=status]')
+let current
+let paths = []
+let base
+
+async function read(url, signal) {
+  const response = await fetch(url, {signal})
+  if (response.status === 404) throw Error('Repository or branch not found. Check that it is public.')
+  if ([403, 429].includes(response.status)) throw Error('GitHub limited access. Try again later.')
+  if (!response.ok) throw Error('GitHub returned HTTP ' + response.status)
+  return response.json()
+}
+
+function link(path) {
+  const a = document.createElement('a')
+  a.href = base + path.split('/').map(encodeURIComponent).join('/')
+  a.textContent = path
+  return a
+}
+
+function filterFiles() {
+  const query = $('#filter').value.toLowerCase().trim()
+  const matches = paths.filter(p => p.toLowerCase().includes(query))
+  $('#count').textContent = 'Showing ' + Math.min(100,matches.length) + ' of ' + matches.length + ' matching files'
+  $('#files').replaceChildren(...matches.slice(0,100).map(link))
+}
+
+function languages(data) {
+  const total = Object.values(data).reduce((x,y) => x+y,0)
+  $('#languages').textContent = total ? '' : 'No languages detected.'
+  for (const [name,bytes] of Object.entries(data)) {
+    const bar = document.createElement('progress')
+    bar.max = total
+    bar.value = bytes
+    bar.setAttribute('aria-label',name)
+    $('#languages').append(name + ' · ' + (100*bytes/total).toFixed(1) + '%',bar)
+  }
+}
+
+async function analyze() {
+  current?.abort()
+  current = new AbortController()
+  const {signal} = current
+  $('article').hidden = true
+  statusLine.textContent = 'Reading the default branch…'
+  try {
+    const id = repository($('form input').value)
+    const api = 'https://api.github.com/repos/' + id
+    const meta = await read(api,signal)
+    if (!meta.size && !meta.pushed_at) throw Error('This repository is empty.')
+    const [data,tree] = await Promise.all([
+      read(api+'/languages',signal),
+      read(api+'/git/trees/'+encodeURIComponent(meta.default_branch)+'?recursive=1',signal)
+    ])
+    if (signal.aborted) return
+    paths = tree.tree.filter(f => f.type === 'blob').map(f => f.path)
+    const home = 'https://github.com/' + meta.full_name
+    base = home + '/blob/' + meta.default_branch.split('/').map(encodeURIComponent).join('/') + '/'
+    $('#name').textContent = meta.full_name + ' ↗'
+    $('#name').href = home
+    $('#description').textContent = meta.description || ''
+    $('#stats').textContent = '★ ' + meta.stargazers_count + ' stars · ' + meta.forks_count + ' forks · ' + paths.length + ' files listed'
+    languages(data)
+    const picks = suggestions(paths)
+    $('#start').replaceChildren(...picks.map(link))
+    if (!picks.length) $('#start').textContent = 'No common entry points found. Browse files below.'
+    $('#filter').value = ''
+    filterFiles()
+    statusLine.textContent = tree.truncated ? 'GitHub returned a partial file list. Search covers only listed files.' : ''
+    $('article').hidden = false
+  } catch (error) {
+    if (!signal.aborted) statusLine.textContent = error.message
+  }
+}
+$('form').onsubmit = event => { event.preventDefault(); analyze() }
+$('#filter').oninput = filterFiles
+document.querySelectorAll('nav button').forEach(button => {
+  button.onclick = () => { $('form input').value = button.textContent; analyze() }
+})
+

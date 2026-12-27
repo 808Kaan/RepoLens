@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoLens • GitHub explorer</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>◉ RepoLens</strong><a href="https://github.com/808Kaan/RepoLens">View source ↗</a></header>
+<main>
+<h1>Find your way through a repo.</h1>
+<p>Explore the languages, find key files and jump straight to the source.</p>
+<form><input aria-label="GitHub repository" placeholder="github.com/owner/repo" required><button>Analyze ↗</button></form>
+<nav>Try <button>808Kaan/RepoLens</button><button>pallets/flask</button><button>expressjs/express</button></nav>
+<p role="status"></p>
+<article hidden>
+<section><h2><a id="name"></a></h2><p id="description"></p><b id="stats"></b></section>
+<div class="grid">
+<section><h3>Language mix</h3><small>Share of detected code bytes</small><div id="languages"></div></section>
+<section><h3>Start here</h3><small>Suggested from file names</small><div id="start"></div></section>
+</div>
+<section><h3>Files</h3><input id="filter" type="search" aria-label="Filter paths" placeholder="Filter by file or folder…"><p id="count"></p><div id="files"></div></section>
+</article>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</html>

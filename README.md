@@ -1,2 +1,23 @@
-# RepoLens
-Explore public GitHub repositories with language breakdowns, file search and suggested starting points. No sign-in required.
+﻿# RepoLens
+
+Find your way through a public GitHub repository before cloning it.
+
+**Try it locally** — Download [the ZIP](https://github.com/808Kaan/RepoLens/archive/refs/heads/main.zip), extract it and open **index.html**. No installation, API key or build step.
+
+1. Paste a GitHub repository URL or select **pallets/flask**.
+2. Compare language shares and open a suggested starting file.
+3. Search for a folder such as `tests/` to explore examples of how the project works.
+
+## How it works
+
+The browser requests metadata, language byte counts and a recursive default-branch tree directly from GitHub. No backend or analytics. GitHub receives your IP and requested repository name. Only use public repository names.
+
+Suggestions use path patterns for documentation, manifests, entry points and tests. They are hints, not a full dependency analysis. Search matches paths, displays up to 100 results and warns when GitHub truncates large trees. Anonymous API limits apply.
+
+## Development
+
+Run `node test.js` to test parsing and file suggestions. The UI uses plain JavaScript, CSS and HTML.
+
+Next steps include manifest-based framework detection, a folder tree and repository comparisons.
+
+Built with AI assistance.

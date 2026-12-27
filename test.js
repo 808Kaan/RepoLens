@@ -1,0 +1,10 @@
+﻿const assert = require('node:assert/strict')
+const {repository, suggestions} = require('./core')
+for (const path of ['808Kaan/RepoLens','https://github.com/808Kaan/RepoLens.git','github.com/808Kaan/RepoLens/'])
+  assert.equal(repository(path),'808Kaan/RepoLens')
+for (const bad of ['x/..','a/b/c','https://example.org/a/b','a/b?c','a/',''])
+  assert.throws(() => repository(bad))
+assert.deepEqual(suggestions(['src/index.js','README.md','test/a.js','package.json']),
+  ['README.md','package.json','src/index.js','test/a.js'])
+assert.deepEqual(suggestions([]),[])
+console.log('11 checks passed')

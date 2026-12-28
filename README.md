@@ -1,4 +1,4 @@
-﻿# RepoLens
+# RepoLens
 
 Find your way through a public GitHub repository before cloning it.
 
@@ -7,6 +7,10 @@ Find your way through a public GitHub repository before cloning it.
 1. Paste a GitHub repository URL or select **pallets/flask**.
 2. Compare language shares and open a suggested starting file.
 3. Search for a folder such as `tests/` to explore examples of how the project works.
+
+## Identify build tools before cloning
+
+Select [808Kaan/EmbedKit](https://github.com/808Kaan/EmbedKit) in the app. Under **Technology clues**, open CMakeLists.txt to see how the C sources are registered. RepoLens checks file names in nested projects, prefers the shallowest match per tool and skips common dependency folders. A match is a clue, not proof of runtime use. No extra API requests are needed.
 
 ## How it works
 
@@ -18,6 +22,6 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 Run `node test.js` to test parsing and file suggestions. The UI uses plain JavaScript, CSS and HTML.
 
-Next steps include manifest-based framework detection, a folder tree and repository comparisons.
+Next steps include a folder tree and repository comparisons.
 
 Built with AI assistance.

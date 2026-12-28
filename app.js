@@ -1,4 +1,4 @@
-﻿const $ = selector => document.querySelector(selector)
+const $ = selector => document.querySelector(selector)
 const statusLine = $('[role=status]')
 let current
 let paths = []
@@ -61,6 +61,14 @@ async function analyze() {
     $('#name').href = home
     $('#description').textContent = meta.description || ''
     $('#stats').textContent = '★ ' + meta.stargazers_count + ' stars · ' + meta.forks_count + ' forks · ' + paths.length + ' files listed'
+    const hints = stackHints(paths)
+    const stack = $('#stack')
+    stack.replaceChildren(...hints.map(([label, path]) => {
+      const item = link(path)
+      item.textContent = label + ' → ' + path
+      return item
+    }))
+    if (!hints.length) stack.textContent = 'No recognized configuration files in the listed paths.'
     languages(data)
     const picks = suggestions(paths)
     $('#start').replaceChildren(...picks.map(link))
@@ -78,4 +86,3 @@ $('#filter').oninput = filterFiles
 document.querySelectorAll('nav button').forEach(button => {
   button.onclick = () => { $('form input').value = button.textContent; analyze() }
 })
-

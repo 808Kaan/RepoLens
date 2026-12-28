@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict')
+const assert = require('node:assert/strict')
 const {repository, suggestions} = require('./core')
 for (const path of ['808Kaan/RepoLens','https://github.com/808Kaan/RepoLens.git','github.com/808Kaan/RepoLens/'])
   assert.equal(repository(path),'808Kaan/RepoLens')
@@ -7,4 +7,11 @@ for (const bad of ['x/..','a/b/c','https://example.org/a/b','a/b?c','a/',''])
 assert.deepEqual(suggestions(['src/index.js','README.md','test/a.js','package.json']),
   ['README.md','package.json','src/index.js','test/a.js'])
 assert.deepEqual(suggestions([]),[])
-console.log('11 checks passed')
+const {stackHints} = require('./core')
+assert.deepEqual(stackHints(['lib/package.json','package.json']), [['JavaScript package','package.json']])
+assert.deepEqual(stackHints(['vendor/go.mod','node_modules/foo/package.json','Dockerfile.old']), [])
+assert.deepEqual(stackHints(['src/CMakeLists.txt','idf_component.yml']),
+  [['CMake','src/CMakeLists.txt'],['ESP-IDF','idf_component.yml']])
+assert.deepEqual(stackHints(['examples/api/requirements.txt','pyproject.toml']), [['Python','pyproject.toml']])
+assert.deepEqual(stackHints([]), [])
+console.log('16 checks passed')

@@ -12,6 +12,10 @@ Find your way through a public GitHub repository before cloning it.
 
 Select [808Kaan/EmbedKit](https://github.com/808Kaan/EmbedKit) in the app. Under **Technology clues**, open CMakeLists.txt to see how the C sources are registered. RepoLens checks file names in nested projects, prefers the shallowest match per tool and skips common dependency folders. A match is a clue, not proof of runtime use. No extra API requests are needed.
 
+## Browse folders
+
+Open **Files → Browse folders** and expand a directory with Enter or a click. For EmbedKit, try **src → embedkit.c**. Folder contents render on first expansion and use the existing GitHub response. The tree includes all returned files, even beyond the 100-result search limit. Search always covers the whole listed repository. Analyzing another repository resets the tree.
+
 ## How it works
 
 The browser requests metadata, language byte counts and a recursive default-branch tree directly from GitHub. No backend or analytics. GitHub receives your IP and requested repository name. Only use public repository names.
@@ -20,8 +24,8 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 ## Development
 
-Run `node test.js` to test parsing and file suggestions. The UI uses plain JavaScript, CSS and HTML.
+Run `node test.js` to test parsing, file suggestions, technology clues and folder grouping. The UI uses plain JavaScript, CSS and HTML.
 
-Next steps include a folder tree and repository comparisons.
+Next steps include repository comparisons.
 
 Built with AI assistance.

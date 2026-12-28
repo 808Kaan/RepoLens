@@ -22,3 +22,8 @@ div a{display:block;padding:8px 0;border-bottom:1px solid #edf0eb;font:14px/1.6 
 progress{display:block;width:100%;accent-color:#008570;height:12px;margin:2px 0 10px}
 #files{max-height:420px;overflow:auto}
 [role=status]{font-weight:600}
+#tree{margin-top:12px}
+#tree summary{cursor:pointer;color:#006a58;font-weight:600;padding:7px 0}
+#branches{max-height:420px;overflow:auto;padding:0 6px 6px;font:14px/1.6 monospace}
+#branches details,#branches a{margin-left:14px;padding-left:10px;border-left:1px solid #cedbd4}
+#tree summary:hover{text-decoration:underline}

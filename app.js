@@ -19,6 +19,42 @@ function link(path) {
   return a
 }
 
+function renderFolder(container, node) {
+  const fragment = document.createDocumentFragment()
+  for (const [name, child] of node.folders) {
+    const branch = document.createElement('details')
+    const label = document.createElement('summary')
+    label.textContent = name + '/'
+    branch.append(label)
+    function expand() {
+      if (!branch.open) return
+      branch.removeEventListener('toggle', expand)
+      renderFolder(branch, child)
+    }
+    branch.addEventListener('toggle', expand)
+    fragment.append(branch)
+  }
+  for (const path of node.files) {
+    const file = link(path)
+    file.textContent = path.slice(path.lastIndexOf('/') + 1)
+    fragment.append(file)
+  }
+  container.append(fragment)
+}
+
+function resetTree() {
+  const tree = $('#tree')
+  const contents = $('#branches')
+  tree.open = false
+  contents.replaceChildren()
+  tree.ontoggle = () => {
+    if (!tree.open) return
+    tree.ontoggle = null
+    if (paths.length) renderFolder(contents, folderTree(paths))
+    else contents.textContent = 'No files listed.'
+  }
+}
+
 function filterFiles() {
   const query = $('#filter').value.toLowerCase().trim()
   const matches = paths.filter(p => p.toLowerCase().includes(query))
@@ -74,6 +110,7 @@ async function analyze() {
     $('#start').replaceChildren(...picks.map(link))
     if (!picks.length) $('#start').textContent = 'No common entry points found. Browse files below.'
     $('#filter').value = ''
+    resetTree()
     filterFiles()
     statusLine.textContent = tree.truncated ? 'GitHub returned a partial file list. Search covers only listed files.' : ''
     $('article').hidden = false

@@ -46,4 +46,19 @@ function stackHints(paths) {
   return Array.from(matches, ([label, item]) => [label, item.path])
 }
 
-if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints}
+function folderTree(paths) {
+  const root = {folders: new Map(), files: []}
+  for (const path of paths) {
+    const parts = path.split('/')
+    parts.pop()
+    let node = root
+    for (const name of parts) {
+      if (!node.folders.has(name)) node.folders.set(name, {folders: new Map(), files: []})
+      node = node.folders.get(name)
+    }
+    node.files.push(path)
+  }
+  return root
+}
+
+if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints, folderTree}

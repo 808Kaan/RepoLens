@@ -61,4 +61,22 @@ function folderTree(paths) {
   return root
 }
 
-if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints, folderTree}
+function comparisonRows(left, right) {
+  const files = repo => repo.files + (repo.partial ? '+' : '')
+  const rows = [
+    ['Stars', left.stars, right.stars],
+    ['Forks', left.forks, right.forks],
+    ['Files listed', files(left), files(right)],
+    ['Technology clues', left.tools.join(', ') || '—', right.tools.join(', ') || '—']
+  ]
+  const languages = new Set([...Object.keys(left.bytes), ...Object.keys(right.bytes)])
+  const shares = repo => {
+    const total = Object.values(repo.bytes).reduce((sum, n) => sum + n, 0)
+    return name => total ? (100 * (repo.bytes[name] || 0) / total).toFixed(1) + '%' : '—'
+  }
+  const a = shares(left), b = shares(right)
+  for (const name of languages) rows.push([name, a(name), b(name)])
+  return rows
+}
+
+if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints, folderTree, comparisonRows}

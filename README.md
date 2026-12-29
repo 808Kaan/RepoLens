@@ -16,6 +16,12 @@ Select [808Kaan/EmbedKit](https://github.com/808Kaan/EmbedKit) in the app. Under
 
 Open **Files → Browse folders** and expand a directory with Enter or a click. For EmbedKit, try **src → embedkit.c**. Folder contents render on first expansion and use the existing GitHub response. The tree includes all returned files, even beyond the 100-result search limit. Search always covers the whole listed repository. Analyzing another repository resets the tree.
 
+## Compare two repositories
+
+Analyze **808Kaan/EmbedKit**, select **Compare with another repo**, then choose **pallets/flask**. Compare stars, forks, listed files, technology clues and language percentages side by side. Each language share uses that repository's own byte total. A plus sign marks a truncated tree.
+
+The first result stays in memory until you clear the comparison or reload the page. Further analyses replace the right column. Comparison reuses existing results without additional API calls.
+
 ## How it works
 
 The browser requests metadata, language byte counts and a recursive default-branch tree directly from GitHub. No backend or analytics. GitHub receives your IP and requested repository name. Only use public repository names.
@@ -24,8 +30,8 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 ## Development
 
-Run `node test.js` to test parsing, file suggestions, technology clues and folder grouping. The UI uses plain JavaScript, CSS and HTML.
+Run `node test.js` to test parsing, file suggestions, technology clues folder grouping and comparison metrics. The UI uses plain JavaScript, CSS and HTML.
 
-Next steps include repository comparisons.
+Next steps include exporting comparisons.
 
 Built with AI assistance.

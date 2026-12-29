@@ -105,6 +105,11 @@ async function analyze() {
       return item
     }))
     if (!hints.length) stack.textContent = 'No recognized configuration files in the listed paths.'
+    latest = {
+      name: meta.full_name, stars: meta.stargazers_count, forks: meta.forks_count,
+      files: paths.length, partial: tree.truncated, bytes: data, tools: hints.map(([name]) => name)
+    }
+    renderComparison()
     languages(data)
     const picks = suggestions(paths)
     $('#start').replaceChildren(...picks.map(link))
@@ -123,3 +128,38 @@ $('#filter').oninput = filterFiles
 document.querySelectorAll('nav button').forEach(button => {
   button.onclick = () => { $('form input').value = button.textContent; analyze() }
 })
+
+let baseline, latest
+function renderComparison() {
+  const table = $('#results')
+  const same = baseline && baseline.name.toLowerCase() === latest.name.toLowerCase()
+  const ready = baseline && !same
+  $('#keep').hidden = !!baseline
+  $('#clear').hidden = !baseline
+  table.hidden = $('#legend').hidden = !ready
+  table.replaceChildren()
+  $('#hint').textContent = !baseline ? 'Keep this result, then analyze another repository.' :
+    same ? 'Keeping ' + baseline.name + '. Choose a different repository above.' :
+      'Comparing against ' + baseline.name + '. Analyze another repository to change the right column.'
+  if (!ready) return
+  const rows = [['Metric', baseline.name, latest.name], ...comparisonRows(baseline, latest)]
+  rows.forEach((values, i) => {
+    const row = table.insertRow()
+    values.forEach((value, j) => {
+      const cell = document.createElement(i && j ? 'td' : 'th')
+      if (!i || !j) cell.scope = i ? 'row' : 'col'
+      cell.textContent = value
+      row.append(cell)
+    })
+  })
+}
+$('#keep').onclick = () => {
+  baseline = latest
+  renderComparison()
+  $('form input').select()
+}
+$('#clear').onclick = () => {
+  baseline = undefined
+  renderComparison()
+  $('#keep').focus()
+}

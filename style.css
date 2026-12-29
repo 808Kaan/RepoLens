@@ -27,3 +27,6 @@ progress{display:block;width:100%;accent-color:#008570;height:12px;margin:2px 0 
 #branches{max-height:420px;overflow:auto;padding:0 6px 6px;font:14px/1.6 monospace}
 #branches details,#branches a{margin-left:14px;padding-left:10px;border-left:1px solid #cedbd4}
 #tree summary:hover{text-decoration:underline}
+#results{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0}
+#results th,#results td{text-align:left;vertical-align:top;padding:10px 4px;border-bottom:1px solid #cedbd4;overflow-wrap:anywhere}
+#results tr:first-child{background:#eaf5f0}

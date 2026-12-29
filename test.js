@@ -23,4 +23,15 @@ assert.deepEqual(tree.folders.get('src').folders.get('lib').files, ['src/lib/ind
 assert.deepEqual(tree.folders.get('__proto__').files, ['__proto__/safe'])
 assert.deepEqual(folderTree([]), {folders:new Map(), files:[]})
 assert.equal(folderTree(Array.from({length:125}, (_,i) => 'dir/' + i)).folders.get('dir').files.length, 125)
-console.log('23 checks passed')
+const {comparisonRows} = require('./core')
+const a = {stars:0,forks:1,files:5,partial:true,tools:['CMake'],bytes:{C:3,Python:1}}
+const b = {stars:3,forks:0,files:2,tools:[],bytes:{C:1,Go:1}}
+const rows = comparisonRows(a,b)
+assert.deepEqual(rows[0], ['Stars',0,3])
+assert.deepEqual(rows[2], ['Files listed','5+','2'])
+assert.deepEqual(rows[3], ['Technology clues','CMake','—'])
+assert.deepEqual(rows[4], ['C','75.0%','50.0%'])
+assert.deepEqual(rows[5], ['Python','25.0%','0.0%'])
+assert.deepEqual(rows[6], ['Go','0.0%','50.0%'])
+assert.deepEqual(comparisonRows({...a,bytes:{}},b)[4], ['C','—','50.0%'])
+console.log('30 checks passed')

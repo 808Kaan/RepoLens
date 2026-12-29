@@ -13,6 +13,14 @@
 <p role="status"></p>
 <article hidden>
 <section><h2><a id="name"></a></h2><p id="description"></p><b id="stats"></b></section>
+<section id="compare">
+<h3>Compare repositories</h3>
+<p id="hint" aria-live="polite"></p>
+<button id="keep">Compare with another repo</button>
+<button id="clear" hidden>Clear comparison</button>
+<table id="results" hidden></table>
+<small id="legend" hidden>Language percentages use each project's detected code bytes. + marks a partial file list. — means no data.</small>
+</section>
 <div class="grid">
 <section><h3>Language mix</h3><small>Share of detected code bytes</small><div id="languages"></div></section>
 <section><h3>Start here</h3><small>Suggested from file names</small><div id="start"></div></section>

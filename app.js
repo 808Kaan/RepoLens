@@ -136,6 +136,7 @@ function renderComparison() {
   const ready = baseline && !same
   $('#keep').hidden = !!baseline
   $('#clear').hidden = !baseline
+  $('#export').hidden = !ready
   table.hidden = $('#legend').hidden = !ready
   table.replaceChildren()
   $('#hint').textContent = !baseline ? 'Keep this result, then analyze another repository.' :
@@ -162,4 +163,15 @@ $('#clear').onclick = () => {
   baseline = undefined
   renderComparison()
   $('#keep').focus()
+}
+$('#export').onclick = () => {
+  const report = comparisonMarkdown(baseline, latest)
+  const url = URL.createObjectURL(new Blob([report], {type: 'text/markdown;charset=utf-8'}))
+  const download = document.createElement('a')
+  download.href = url
+  download.download = 'RepoLens-' + [baseline.name, latest.name].join('-vs-').replaceAll('/', '-') + '.md'
+  document.body.append(download)
+  download.click()
+  download.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

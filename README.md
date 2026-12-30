@@ -22,6 +22,10 @@ Analyze **808Kaan/EmbedKit**, select **Compare with another repo**, then choose 
 
 The first result stays in memory until you clear the comparison or reload the page. Further analyses replace the right column. Comparison reuses existing results without additional API calls.
 
+### Save a comparison
+
+Select **Download Markdown** while two distinct repositories are displayed. The .md file includes links to both repositories, the displayed metrics and a legend for partial results. Paste the table into a GitHub issue or pull request. The browser generates the report locally without contacting GitHub again.
+
 ## How it works
 
 The browser requests metadata, language byte counts and a recursive default-branch tree directly from GitHub. No backend or analytics. GitHub receives your IP and requested repository name. Only use public repository names.
@@ -30,8 +34,8 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 ## Development
 
-Run `node test.js` to test parsing, file suggestions, technology clues folder grouping and comparison metrics. The UI uses plain JavaScript, CSS and HTML.
+Run `node test.js` to test parsing, file suggestions, technology clues, folder grouping, comparison metrics and Markdown export. The UI uses plain JavaScript, CSS and HTML.
 
-Next steps include exporting comparisons.
+Next steps include sorting language rows by share.
 
 Built with AI assistance.

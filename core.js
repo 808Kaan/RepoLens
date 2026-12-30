@@ -79,4 +79,17 @@ function comparisonRows(left, right) {
   return rows
 }
 
-if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints, folderTree, comparisonRows}
+function comparisonMarkdown(left, right) {
+  const escapeCell = value => String(value).replace(/[\\|]/g, '\\$&').replace(/[\r\n]+/g, ' ')
+  const row = cells => '| ' + cells.map(escapeCell).join(' | ') + ' |'
+  const repoLink = repo => '[' + repo.name + '](https://github.com/' + repo.name + ')'
+  return [
+    '# RepoLens comparison', '',
+    row(['Metric', repoLink(left), repoLink(right)]),
+    '| --- | --- | --- |',
+    ...comparisonRows(left, right).map(row), '',
+    'Language shares use detected code bytes per repository. + marks a partial file list. — means no data.', ''
+  ].join('\n')
+}
+
+if (typeof module !== 'undefined') module.exports = {repository, suggestions, stackHints, folderTree, comparisonRows, comparisonMarkdown}

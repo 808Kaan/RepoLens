@@ -130,6 +130,7 @@ document.querySelectorAll('nav button').forEach(button => {
 })
 
 let baseline, latest
+const sharedOnly = $('#shared-only')
 function renderComparison() {
   const table = $('#results')
   const same = baseline && baseline.name.toLowerCase() === latest.name.toLowerCase()
@@ -137,14 +138,14 @@ function renderComparison() {
   $('#keep').hidden = !!baseline
   $('#clear').hidden = !baseline
   $('#export').hidden = !ready
-  $('#sort-control').hidden = !ready
+  $('#sort-control').hidden = $('#shared-control').hidden = !ready
   table.hidden = $('#legend').hidden = !ready
   table.replaceChildren()
   $('#hint').textContent = !baseline ? 'Keep this result, then analyze another repository.' :
     same ? 'Keeping ' + baseline.name + '. Choose a different repository above.' :
       'Comparing against ' + baseline.name + '. Analyze another repository to change the right column.'
   if (!ready) return
-  const rows = [['Metric', baseline.name, latest.name], ...comparisonRows(baseline, latest, $('#language-order').value)]
+  const rows = [['Metric', baseline.name, latest.name], ...comparisonRows(baseline, latest, $('#language-order').value, sharedOnly.checked)]
   rows.forEach((values, i) => {
     const row = table.insertRow()
     values.forEach((value, j) => {
@@ -162,12 +163,13 @@ $('#keep').onclick = () => {
 }
 $('#clear').onclick = () => {
   $('#language-order').value = 'default'
+  sharedOnly.checked = false
   baseline = undefined
   renderComparison()
   $('#keep').focus()
 }
 $('#export').onclick = () => {
-  const report = comparisonMarkdown(baseline, latest, $('#language-order').value)
+  const report = comparisonMarkdown(baseline, latest, $('#language-order').value, sharedOnly.checked)
   const url = URL.createObjectURL(new Blob([report], {type: 'text/markdown;charset=utf-8'}))
   const download = document.createElement('a')
   download.href = url
@@ -178,3 +180,4 @@ $('#export').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 $('#language-order').onchange = renderComparison
+sharedOnly.onchange = renderComparison

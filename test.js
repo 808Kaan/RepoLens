@@ -53,4 +53,19 @@ assert.deepEqual(comparisonRows(first,second,'right').slice(0,4), comparisonRows
 const sortedReport = comparisonMarkdown(first,second,'right')
 assert.ok(sortedReport.indexOf('| B |') < sortedReport.indexOf('| A |'))
 assert.deepEqual(comparisonRows(a,b,'right').slice(4).map(r => r[0]), ['C','Go','Python'])
-console.log('43 checks passed')
+const sharedRows = comparisonRows(a,b,'name',true)
+assert.deepEqual(sharedRows, rows.slice(0,5))
+const both = {...second, bytes:{A:30,Z:10,B:60}}
+assert.deepEqual(comparisonRows(first,both,'right',true).slice(4).map(r=>r[0]), ['A','Z'])
+assert.deepEqual(comparisonRows(first,both,'left',true).slice(4).map(r=>r[0]), ['Z','A'])
+const sharedReport = comparisonMarkdown(first,both,'right',true)
+assert.ok(sharedReport.includes('| A | 50.0% | 30.0% |'))
+assert.ok(!sharedReport.includes('| B |'))
+assert.ok(sharedReport.includes('Showing only languages'))
+assert.ok(!report.includes('Showing only languages'))
+for (const bytes of [{}, {Go:8}, {A:0}]) {
+  const empty = comparisonMarkdown(first,{...second,bytes},'name',true)
+  assert.ok(empty.includes('No shared languages detected'))
+  assert.ok(empty.includes('| Stars | 0 | 3 |'))
+}
+console.log('All RepoLens checks passed')

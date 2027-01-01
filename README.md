@@ -24,6 +24,8 @@ The first result stays in memory until you clear the comparison or reload the pa
 
 Use **Sort languages** to rank either column by descending share or order languages by name. Sorting uses raw bytes within each repository, so rounding does not hide small differences in rank. Downloaded Markdown follows the selected order. Clearing the comparison restores the original order.
 
+Select **Only shared languages** to focus on languages with detected bytes in both repositories. Percentages still use all code bytes in each repository. For example, if C accounts for 75% of one project and 50% of the other, those figures stay the same even when C is the only shared language. The filter applies to Markdown exports and resets when you clear the comparison.
+
 ### Save a comparison
 
 Select **Download Markdown** while two distinct repositories are displayed. The .md file includes links to both repositories, the displayed metrics and a legend for partial results. Paste the table into a GitHub issue or pull request. The browser generates the report locally without contacting GitHub again.
@@ -38,6 +40,6 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 Run `node test.js` to test parsing, file suggestions, technology clues, folder grouping, comparison metrics and Markdown export. The UI uses plain JavaScript, CSS and HTML.
 
-Next step: filter comparisons to show languages shared by both repositories.
+Next step: let developers open a technology clue in its containing folder.
 
 Built with AI assistance.

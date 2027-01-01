@@ -61,7 +61,7 @@ function folderTree(paths) {
   return root
 }
 
-function comparisonRows(left, right, order = 'default') {
+function comparisonRows(left, right, order = 'default', sharedOnly = false) {
   const files = repo => repo.files + (repo.partial ? '+' : '')
   const rows = [
     ['Stars', left.stars, right.stars],
@@ -75,7 +75,9 @@ function comparisonRows(left, right, order = 'default') {
     return name => total ? (100 * (repo.bytes[name] || 0) / total).toFixed(1) + '%' : '—'
   }
   const a = shares(left), b = shares(right)
-  const ordered = [...languages]
+  const ordered = [...languages].filter(name =>
+    !sharedOnly || (left.bytes[name] > 0 && right.bytes[name] > 0))
+  if (sharedOnly && !ordered.length) rows.push(['No shared languages detected', '—', '—'])
   if (order === 'name') ordered.sort()
   if (order === 'left' || order === 'right') {
     // Within a column the denominator is constant. Compare bytes before rounding.
@@ -87,7 +89,7 @@ function comparisonRows(left, right, order = 'default') {
   return rows
 }
 
-function comparisonMarkdown(left, right, order) {
+function comparisonMarkdown(left, right, order, sharedOnly = false) {
   const escapeCell = value => String(value).replace(/[\\|]/g, '\\$&').replace(/[\r\n]+/g, ' ')
   const row = cells => '| ' + cells.map(escapeCell).join(' | ') + ' |'
   const repoLink = repo => '[' + repo.name + '](https://github.com/' + repo.name + ')'
@@ -95,7 +97,8 @@ function comparisonMarkdown(left, right, order) {
     '# RepoLens comparison', '',
     row(['Metric', repoLink(left), repoLink(right)]),
     '| --- | --- | --- |',
-    ...comparisonRows(left, right, order).map(row), '',
+    ...comparisonRows(left, right, order, sharedOnly).map(row), '',
+    ...(sharedOnly ? ['Showing only languages detected in both repositories.', ''] : []),
     'Language shares use detected code bytes per repository. + marks a partial file list. — means no data.', ''
   ].join('\n')
 }

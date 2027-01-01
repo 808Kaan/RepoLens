@@ -30,3 +30,5 @@ progress{display:block;width:100%;accent-color:#008570;height:12px;margin:2px 0 
 #results{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0}
 #results th,#results td{text-align:left;vertical-align:top;padding:10px 4px;border-bottom:1px solid #cedbd4;overflow-wrap:anywhere}
 #results tr:first-child{background:#eaf5f0}
+#sort-control:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+#language-order{font:inherit;color:inherit;background:white;max-width:100%;padding:8px;border:1px solid #819a91;border-radius:8px}

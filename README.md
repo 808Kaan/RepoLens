@@ -22,6 +22,8 @@ Analyze **808Kaan/EmbedKit**, select **Compare with another repo**, then choose 
 
 The first result stays in memory until you clear the comparison or reload the page. Further analyses replace the right column. Comparison reuses existing results without additional API calls.
 
+Use **Sort languages** to rank either column by descending share or order languages by name. Sorting uses raw bytes within each repository, so rounding does not hide small differences in rank. Downloaded Markdown follows the selected order. Clearing the comparison restores the original order.
+
 ### Save a comparison
 
 Select **Download Markdown** while two distinct repositories are displayed. The .md file includes links to both repositories, the displayed metrics and a legend for partial results. Paste the table into a GitHub issue or pull request. The browser generates the report locally without contacting GitHub again.
@@ -36,6 +38,6 @@ Suggestions use path patterns for documentation, manifests, entry points and tes
 
 Run `node test.js` to test parsing, file suggestions, technology clues, folder grouping, comparison metrics and Markdown export. The UI uses plain JavaScript, CSS and HTML.
 
-Next steps include sorting language rows by share.
+Next step: filter comparisons to show languages shared by both repositories.
 
 Built with AI assistance.
